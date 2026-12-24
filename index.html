@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>Private page</title></head>
+<body style="font:17px system-ui,sans-serif;margin:24px;color:#1b1b1b;background:#fff"><p id="m">Opening your page...</p><script>
+(async()=>{const m=document.getElementById('m');let k=location.hash.slice(1);const ok=/^[\w-]{43}$/;
+try{if(ok.test(k))sessionStorage.setItem('k',k);else k=sessionStorage.getItem('k')||''}catch(e){}
+if(!ok.test(k)){m.textContent='This link is missing its last part. Please open the full link from the email.';return}
+try{const r=await fetch('f/page.bin',{cache:'no-cache'});if(!r.ok)throw 0;const d=new Uint8Array(await r.arrayBuffer());
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12),additionalData:new TextEncoder().encode('page.bin')},key,d.slice(12)));
+window.__k=k;document.open();document.write(h);document.close()}catch(e){m.textContent='This page could not open. Check that you have the full link, then refresh.'}})()
+</script></body></html>
